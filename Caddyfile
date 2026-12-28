@@ -28,3 +28,6 @@
 
     reverse_proxy api:8000
 }
+
+# Other sites on this server, one file each.
+import /etc/caddy/sites/*.caddy

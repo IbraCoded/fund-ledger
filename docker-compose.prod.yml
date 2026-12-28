@@ -23,6 +23,7 @@ services:
   caddy:
     image: caddy:2
     restart: unless-stopped
+    networks: [default, edge] # edge is shared with the other sites on this server
     ports:
       - "80:80"
       - "443:443"
@@ -31,6 +32,7 @@ services:
       DOMAIN: ${DOMAIN:?set DOMAIN in .env}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /home/deploy/caddy-sites:/etc/caddy/sites:ro # one file per other site
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
@@ -45,3 +47,7 @@ services:
 volumes:
   caddy_data:
   caddy_config:
+
+networks:
+  edge:
+    external: true # made by hand once: docker network create edge
